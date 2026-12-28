@@ -1,0 +1,1272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{hyperref.sty}{\usepackage[hidelinks,pdfauthor={}]{hyperref}}{\newcommand{\href}[2]{#2}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\intro}[2]{\noindent{\small\rmfamily\bfseries PREPRINT\hfill #1}
+\par\vspace{6pt}{\hrule}\vspace{14pt}
+{\raggedright\LARGE\bfseries #2\par}\vspace{7pt}
+{\small\itshape AI-assisted research. Internal review only. No external peer review or formal verification.\par}
+\vspace{11pt}}
+\makeatletter
+\def\ps@working{\def\@oddhead{\small\rmfamily\shortname\hfill PREPRINT}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{working}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\shortname}{Successive minima for integer convolution}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pulse}{\mathrm{pulse}}
+\begin{document}
+\thispagestyle{plain}
+\intro{GEOMETRY OF NUMBERS}{Successive minima and integer right inverses\\ for finite convolutions of growing degree}
+
+\noindent\textbf{Abstract.}
+A primitive integer polynomial of degree \(m<N\) with nonzero constant
+term defines a convolution from \(N\) coordinates to \(\ell=N-m\) coordinates.
+For coefficients bounded by a fixed \(K\), we estimate every successive
+minimum of its kernel lattice. The logarithmic main terms are the output
+length times the ordered heights of the irreducible factors, counted
+with multiplicity and degree. The error is \(O_K(\sqrt m\log(2N/m))\).
+The largest height also governs the worst cost of an integer lift.
+Even with coefficients in \(\{-1,0,1\}\) and \(N=17m\), an excess of order
+\(\sqrt m\) occurs simultaneously for the last four minima, the worst
+coordinate target, the full integer unit cube and the best integer
+linear right inverse. We also prove a one-sided bound in the one-norm
+with error \(O_K(\sqrt\ell)\), independent of the degree. A matching
+lower bound fails when \(m\) is unrestricted. For every \(\ell\) we
+construct a monic ternary example with a fixed positive-height factor
+in which all sup norm minima and all three sup norm lifting costs equal
+one. The construction uses an exact description of the finite ternary
+spectrum of a quartic Salem number by an open interval in its reciprocal
+embedding.
+
+\section{The length that determines the main term}
+
+Let \(F(z)=\sum_{j=0}^m F_jz^j\in\Z[z]\) be primitive, with
+\(F_0F_m\ne0\), \(|F_j|\le K\) and \(K\ge1\) fixed. Changing the
+overall sign if necessary, take \(F_m>0\). Write \(\ell=N-m\), where \(1\le m<N\).
+Consider the map
+\[
+ A_F:\Z^N\longrightarrow\Z^\ell,\qquad
+ (A_Fv)_i=\sum_{j=0}^m F_jv_{i+j}\quad(0\le i<\ell).
+\]
+It is onto \cite[p.~22]{dm}. Modulo each prime, its transpose is multiplication of
+coefficient vectors by a nonzero polynomial. This is injective over
+the residue field, so every Smith invariant factor is one. The same
+holds for each primitive divisor used below.
+Let \(\mu_j\) be the least radius
+of a closed sup norm ball about zero containing \(j\) real-linearly
+independent vectors of \(\ker A_F\cap\Z^N\), where kernels are taken over
+the reals. Define
+\[
+ B=\max_{h\in\{-1,0,1\}^\ell}\quad
+     \min\{\norm v_\infty:v\in\Z^N,\ A_Fv=h\}.
+\]
+Write \(B_{\pulse}\) for the analogous maximum over the coordinate
+vectors only and \(B_{\op}\) for the least induced sup norm of an integer
+matrix \(V\) satisfying \(A_FV=I_\ell\).
+Use a subscript \(1\) for the variants \(\mu_{j,1},B_1,B_{\pulse,1}\)
+and \(B_{\op,1}\) measuring vectors in \(\Z^N\) in the one-norm.
+For the operator this means the norm from \(\ell^\infty\) to \(\ell^1\),
+with the same unit cube of targets.
+
+Factor \(F=\prod_g g^{e_g}\) over the integers, with distinct primitive
+irreducibles of positive leading coefficient \(c_g\). Put
+\[
+ M(g)=c_g\prod_{g(\gamma)=0}\max(1,|\gamma|),\qquad
+ \eta(g)=\frac{\log M(g)}{\deg g}.
+\]
+All logarithms are natural. Repeat \(\eta(g)\) exactly \(e_g\deg g\)
+times and sort the list as \(\eta_1\le\cdots\le\eta_m\).
+Set \(E=\sqrt m\log(2N/m)\).
+
+\begin{theorem}\label{mainC}
+There is a constant \(C_K\) depending only on \(K\) such that
+\begin{equation}\label{mainbound}
+ \max_{1\le j\le m}\big|\log\mu_j-\ell\eta_j\big|
+ \le C_K E,\qquad
+ \big|\log B-\ell\eta_m\big|\le C_K E.
+\end{equation}
+The same conclusions hold for \(B_{\pulse}\) and \(B_{\op}\) in place
+of \(B\), and for the one-norm versions of all these quantities.
+\end{theorem}
+
+\begin{theorem}[Sharpness at a fixed aspect ratio]\label{sharpC}
+For every sufficiently large \(m\) there exists a monic ternary \(F\) of
+degree \(m\) with \(|F_0|=1\) and \(\eta_{m-3}=\eta_m>0\), independent
+of \(m\) in value, such that at \(N=17m\)
+\[
+ \log\min(\mu_{m-3}, B_{\pulse})-\ell\eta_m
+ \ge (1/48-o(1))\sqrt m .
+\]
+\end{theorem}
+
+The error is \(o(N)\) throughout the degree range. When \(\ell\) is
+short it can exceed the main term. A one-row example explains why the
+output length matters. For
+\begin{equation}\label{family}
+ F=(z^k-1)(z^2-z-1),\quad k\ge3,\qquad \varphi=(1+\sqrt5)/2,
+\end{equation}
+the coefficient supports of the two copies of the quadratic are disjoint
+and \(\eta_m=(\log\varphi)/2\). At \(N=m+1\) the last coordinate solves
+every scalar target of modulus at most one. The kernel contains the
+independent vectors \(\mathbf e_i-F_i\mathbf e_m\), \(0\le i<m\).
+Thus \(B=\mu_j=1\) for all \(j\), ruling out \(N\eta_m\) with a uniform
+\(o(N)\) error. At \(N=2m\) the \(k\) periodic coordinate indicators
+modulo \(k\) still cost one, whereas the final two logarithms equal
+\(m(\log\varphi)/2+o(m)\) by Theorem~\ref{mainC}. A single average
+\((\log M(F))/m\) would miss both scales.
+
+When \(m/\ell\) is bounded, \(E=O(\sqrt\ell)\), with a constant
+depending on that bound. The upper estimates extend to all ratios.
+
+\begin{theorem}[Bounds in terms of output length]\label{upperC}
+Under the hypotheses of Theorem~\ref{mainC}, uniformly in \(m,\ell\),
+\[
+ \log\mu_{j,1}\le\ell\eta_j+C_K\sqrt\ell\quad(1\le j\le m),\qquad
+ \log B_{\op,1}\le\ell\eta_m+C_K\sqrt\ell .
+\]
+In particular the latter estimate holds for \(B_{\pulse,1}\) and \(B_1\).
+\end{theorem}
+
+The quartic factor that produces the excess in Theorem~\ref{sharpC}
+also gives examples with a deficit linear in \(\ell\).
+
+\begin{theorem}[A ternary spectrum and isolated coefficients]\label{salemC}
+Let \(\alpha>1\) be the Salem root of \(g(z)=z^4-z^3-z^2-z+1\),
+and let \(\sigma\) send \(\alpha\) to \(\beta=\alpha^{-1}\). Then
+\begin{equation}\label{spectrum}
+ \left\{\sum_{i=0}^n d_i\alpha^i:n\ge0,\ d_i\in\{-1,0,1\}\right\}
+ =\{x\in\Z[\alpha]:|\sigma x|<(1-\beta)^{-1}\}.
+\end{equation}
+For every integer \(\ell\ge1\) there is a monic ternary multiple
+\(F\) of \(g\) of some degree \(m\), with \(|F_0|=1\), for which
+\[
+ \eta_m\ge\tfrac14\log\alpha,\qquad
+ \mu_1=\cdots=\mu_m=B_{\pulse}=B=B_{\op}=1
+ \quad(N=m+\ell).
+\]
+The kernel lattice has a basis of one-norms at most \(1+\ell\),
+and \(B_{\pulse,1}=1,\ B_{\op,1}\le\ell\).
+\end{theorem}
+
+No upper bound on \(m\) in terms of \(\ell\) is imposed here.
+Thus even for \(K=1\) a uniform lower bound
+\(\ell\eta_m-O(\sqrt\ell)\) fails for the logarithm of the last
+minimum and for all three lifting costs in either norm.
+
+\paragraph{Context.}
+Dubbini and Monge \cite[Lemma~2]{dm} construct lattice bases for
+finite recurrences and bound Gram determinants of subsets using a
+parameter above the Mahler measure of the entire fixed polynomial.
+Their basis assertion is stronger than linear independence. Our estimates
+track the individual heights with constants independent of the degree.
+Dimensionally averaged entropy and products over conjugates also enter
+fixed-matrix questions on dissipation \cite{fw,fi}.
+If \(F\) has \(s\) nonzero coefficients and \(0\ne Y\) has degree \(<N\),
+the sparse quotient estimates in \cite[Cor.~1.6 and eq.~(7)]{ns} give
+\(\log(\norm Y_2/\norm{FY}_2)\ll s\log(2N)\) after cancelling any initial
+power of \(z\) from \(Y\). For \(s=O(\sqrt m)\) this gives the coarser
+loss \(O(\sqrt m\log(2N))\) for polynomial multiplication. The local analytic
+estimate below uses the short-arc idea of Borwein and Erd\'elyi
+\cite{be}. We give the interior version we need directly.
+
+\paragraph{Proof outline.}
+A root filter detects each factor present in an integer trajectory.
+At finite places it recovers the leading coefficient in \(M(g)\).
+A construction using the trace dual of a finite power lattice first
+produces short directions at input length \(N\). To replace it by output
+length \(\ell\), we lift selected factors from shorter spaces. For short
+windows, large cyclotomic multiplicities require a separate argument
+using local contours and weighted traces. The sharpness example couples
+a fixed quartic to a polynomial that is small near its two neutral roots.
+For Theorem~\ref{upperC} we instead constrain the denominators of
+polynomial quotients using approximate integrality. Translating the
+phases of a trigonometric polynomial then counts independent short
+relations. Finally, to prove Theorem~\ref{salemC}, we choose digits in
+blocks of five to control both a real and a complex embedding.
+Only this last theorem uses a finite computation.
+
+\paragraph{Review scope.}
+The bounds, resonance argument and quartic construction have had
+internal mathematical checks. The local circle argument below uses
+a direct Jensen estimate. No priority claim is intended.
+
+\section{Local circles and real lifting}
+
+Constants in \(\ll_K\) and \(O_K\) depend only on \(K\).
+Polynomial norms are coefficient norms. We write \(A_D\) for convolution
+at the input length in use, with \(A_1\) the identity. Throughout,
+\[
+ |\gamma|\le1+K\quad(F(\gamma)=0),\qquad
+ \sum_g e_g\deg g\,\eta(g)=\log M(F)\le\log(K\sqrt{m+1}).
+\]
+The first follows from leading term dominance, the second from Jensen's
+formula and Parseval. In particular \(\eta(g)\ll_K1\) since \(c_g\le K\).
+Write \(L=\log(2m)\), \(a=m^{-1/2}\) and \(R=\sqrt m/N\).
+
+\begin{lemma}\label{real}
+For each \(|w|=1\) some \(\rho_w\in[R,2R]\) satisfies
+\[
+             \min_{|z-w|=\rho_w}|F(z)|\ge \exp(-C_K E).
+\]
+Every \(e_g\ll_K\sqrt m\). If \(F=HD\) over \(\R\) and
+\(\log\norm H_1\ll_K\sqrt m\), every real target \(b\) of length
+\(N-\deg D\) has a real lift with
+\(\norm v_\infty\le\exp(O_K(E))\norm b_\infty\).
+\end{lemma}
+\begin{proof}
+First find \(z_0\) within \(a\) of \(w\) with
+\(\log|F(z_0)|\ge-C_K/a\). This works for any complex polynomial
+with coefficients bounded by \(K\) and constant term of modulus at least one.
+Use \(h(z)=z(1+z)/2\), omitting the radial contraction in the substitution
+of \cite[proof of Theorem~5.1]{bek}. On the unit circle
+\(\log^+|F(wh(\e^{it}))|\le\log K-\log(1-|\cos(t/2)|)\)
+almost everywhere. The right side has bounded integral depending only
+on \(K\), and Jensen at zero bounds the negative part by the same integral.
+Hence some \(|t|\le a/2\) gives the desired lower bound, with
+\(z_0=wh(\e^{it})\) since \(|h(\e^{it})-1|\le3|t|/2\).
+
+Within \(12a\) of \(w\), \(\log |F|\le\log(K(m+1))+12ma\ll_K\sqrt m\).
+Jensen at \(z_0\) with radii \(5a,10a\) thus counts \(O_K(\sqrt m)\)
+zeros in \(|z-w|\le4a\), including multiplicities. This count applied
+at \(w=1\) to \(F(\gamma z)\) for \(|\gamma|\le1\), or to the reversed
+polynomial scaled by \(1/\gamma\) otherwise, gives the multiplicity bound.
+
+For the zeros \(\beta\) in that \(4a\)-disk put
+\(G=F/\prod_\beta((z-\beta)/(16a))\).
+On the \(8a\)-circle about \(w\) every removed factor has modulus at
+least \(1/4\). Thus \(\log|G|\le C_K\sqrt m\) throughout the \(8a\)-disk,
+and \(\log|G(z_0)|\ge-C_K\sqrt m\). Harnack's inequality applied to
+\(C_K\sqrt m-\log|G|\) on the zero-free \(4a\)-disk gives
+\(\log|G|\ge-C'_K\sqrt m\) within \(2a\).
+For each \(\beta\), the average over \(\rho\in[R,2R]\) of
+\(\log|\rho-|w-\beta||\) is at least \(\log R-O(1)\), by scaling to
+a unit interval. Sum before choosing \(\rho\). The reverse triangle
+inequality bounds every factor on that circle from below, at a total
+logarithmic loss \(O_K(\sqrt m(1+\log(a/R)))=O_K(E)\).
+
+Given nonzero \(Y\) of degree \(<N\), choose \(w\) maximizing \(|Y|\)
+on the unit circle. At some point of the selected circle about \(w\)
+the maximum principle gives \(|Y(z)|\ge|Y(w)|\ge\norm Y_2\).
+At that point
+\[
+ \e^{-C_KE}\norm Y_2\le |F(z)Y(z)|
+ \le \sqrt{2N}(1+2R)^{2N}\norm{FY}_2 .
+\]
+Since \(NR=\sqrt m\), \(\log(2N)\ll E\) and
+\(\norm{FY}_2\le\norm H_1\norm{DY}_2\), this bounds multiplication
+by \(D\) below by \(\exp(-O_K(E))\). Restricting to \(\deg Y<N-\deg D\)
+gives this lower bound for \(A_D^\top\). Singular values and the
+Euclidean to sup norm comparison prove the real lift assertion.
+\end{proof}
+
+\section{Arithmetic of one irreducible factor}
+
+A nonzero integer kernel vector \(v\) extends via \(F(S)v=0\) to a
+rational sequence, where \(S\) is the left shift. Only its given
+\(N\) entries are assumed integral. The minimal monic annihilator \(G\)
+over \(\Q\) divides \(F\) in \(\Q[z]\) and stays minimal over \(\C\).
+Indeed every linear combination of shifts obeys the same recurrence,
+so relations are detected by the first \(m\) entries, a rational rank test.
+
+\begin{lemma}\label{detect}
+If \(g^q\parallel G\) with \(q\ge1\) and \(h=e_g-q+1\), then on the original window
+\[
+ \log\norm v_\infty\ge\ell\eta(g)-\log K-(h+1)\log(m+1).
+\]
+\end{lemma}
+\begin{proof}
+Write \(c=c_g\), \(r=\deg g\). For each root \(\gamma\) of \(g\)
+put \(Q_\gamma=F/(z-\gamma)^h\).
+Since \(G\) divides \((z-\gamma)Q_\gamma\) but does not divide
+\(Q_\gamma\), we have for \(0\le i\le\ell+h-1\)
+\[
+ (Q_\gamma(S)v)_i=a_\gamma\gamma^i,\qquad a_\gamma\ne0 .
+\]
+Indeed the filtered sequence is nonzero, and its initial value determines
+it. The \(a_\gamma\) are conjugate field elements, with product in
+\(\Q^\times\).
+
+For a prime \(p\), work over an algebraic closure of \(\Q_p\) with
+\(|p|_p=p^{-1}\). For \(|\gamma|_p\le1\), synthetic division from the
+leading end preserves local integrality. For \(|\gamma|_p>1\), division
+from the constant end divides the maximum coefficient norm by at least
+\(|\gamma|_p\) at each step. Reading the last available entry in this
+case gives \(|a_\gamma|_p\le\max(1,|\gamma|_p)^{-(\ell+2h-1)}\)
+in both cases. Since this holds at every finite place, each \(a_\gamma\)
+is an algebraic integer. The Gauss norm identity
+\(1=|c|_p\prod_\gamma\max(1,|\gamma|_p)\) follows from primitivity.
+The product formula for \(\prod_\gamma a_\gamma\) gives
+\(\prod_{\gamma\ {\rm complex}}|a_\gamma|\ge c^{\ell+2h-1}\),
+where all complex embeddings, including real ones, are counted.
+
+In the complex norm use division from the leading end for
+\(|\gamma|\le1\), from the constant end otherwise. Each new coefficient
+is bounded by the preceding coefficient one-norm
+\mbox{\cite[Lemma~5.10]{moh}}, giving
+\(\norm{Q_\gamma}_1\le K(m+1)^{h+1}\). Use index \(\ell\) at expanding
+roots and zero elsewhere. Multiplying yields
+\(M(g)^\ell\le(K(m+1)^{h+1}\norm v_\infty)^r\), as claimed.
+\end{proof}
+
+\begin{lemma}[Trace directions]\label{trace}
+For \(e_g r\le n\le N\), \(r=\deg g\), the recurrence \(g^{e_g}\) at
+length \(n\) has \(e_g r\) independent integer solutions of norm at most
+\(2rM(g)\exp(n\eta(g))N^{e_g-1}\).
+\end{lemma}
+\begin{proof}
+Take a root \(\alpha\) and the finite power lattice
+\(\Lambda_t=\sum_{j=0}^{t-1}\Z\alpha^j\) in \(\Q(\alpha)\), \(t\ge r\).
+The quotient \(\Lambda_{t+1}/\Lambda_t\) is cyclic of order \(c_g\).
+The recurrence gives the upper bound and if \(b\alpha^t\in\Lambda_t\)
+then \(g\) divides an integer polynomial with leading coefficient \(b\).
+Gauss's lemma gives \(c_g\mid b\).
+
+Embed the field using real coordinates and the real and imaginary parts
+of one embedding from each of \(r_2\) complex pairs. The covolume is
+\[
+ 2^{-r_2}|\det(\gamma_i^j)_{1\le i\le r,\,0\le j<r}|\,c_g^{-(t-r)}
+ \ge 2^{-r_2}c_g^{-(t-1)}
+\]
+by the nonzero integer discriminant of \(g\). In each complex pair the
+trace pairing has matrix \(\operatorname{diag}(2,-2)\). The trace dual
+\(\Lambda_t^\vee=\{x\in\Q(\alpha):\Tr(x\Lambda_t)\subseteq\Z\}\)
+therefore has covolume \(\Delta^\vee\le2^{-r_2}c_g^{t-1}\).
+
+Put \(t=n+r\), \(W_\sigma=\max(1,|\sigma\alpha|^t)\).
+Minkowski's convex body theorem gives \(0\ne x\in\Lambda_t^\vee\) with
+\[
+ |\sigma x| W_\sigma\le 2(\Delta^\vee\prod_\sigma W_\sigma)^{1/r}
+ \le 2 M(g)^{t/r}.
+\]
+Indeed the intervals and complex disks specified by the first bound
+have product volume \(2^{r-2r_2}\pi^{r_2}2^r\Delta^\vee>2^r\Delta^\vee\).
+Counting both members of each pair in products, take
+\[
+ v_i^{j,s}=\binom is\Tr(x\alpha^{i+j}),\quad
+ 0\le i<n,\quad 0\le j<r,\quad 0\le s<e_g.
+\]
+Since \(i+j<t\), these are integral and satisfy the norm bound.
+For each \(s\) the change of basis at the roots is a Vandermonde
+matrix times a nonsingular diagonal matrix. The operator \(S-\gamma\)
+lowers the binomial degree of \(\binom is\gamma^i\) by one, and the
+generalized eigenspaces for distinct roots are independent. The first
+\(e_g r\) coordinates determine an entire solution, proving independence
+even at the shortest allowed length.
+\end{proof}
+
+\section{The lower bounds and the long-window argument}\label{long}
+
+For every \(j\), vectors with minimal annihilators using only heights
+strictly below \(\eta_j\) lie in one subspace of dimension \(<j\).
+Indeed the product of all these full factor powers annihilates the
+subspace and has degree \(<j\). Thus at least one of any \(j\)
+independent vectors has a factor of height \(\ge\eta_j\).
+Lemma~\ref{detect} and \(e_g\ll_K\sqrt m\) already give the lower
+estimate with error \(O_K(\sqrt m\log(2N))\).
+
+For the matching coarser upper estimate take \(\tau=L/\sqrt m\).
+Let \(H\) be the product of all full powers of factors with
+\(\eta(g)>\tau\) and \(D=F/H\).
+Then \(b=\deg H\le\log M(F)/\tau\ll_K\sqrt m\) and
+\(\norm H_1\le2^b M(H)\).
+Use Lemma~\ref{trace} at \(n=N\) for every factor of \(D\).
+Their directions are independent because the factor powers are coprime
+and \(N\ge\deg D\). Each direction has logarithmic cost at most
+\(\ell\eta(g)+O_K(\sqrt m\log(2N))\), since \(m\eta(g)\le m\tau\).
+These directions span the real kernel of \(A_D\).
+
+For the factors of \(H\) use \(n=\ell+b\) in Lemma~\ref{trace}.
+Here \(b\eta(g)\ll_K\sqrt m\). The resulting independent integer
+vectors \(w\) lie in the kernel of \(A_H\) on this shorter space.
+In the composition
+\[
+ \R^N \xrightarrow{A_D} \R^{\ell+b}\xrightarrow{A_H}\R^\ell
+\]
+lift each \(w\) through \(A_D\), both over the integers by surjectivity
+and over the reals by Lemma~\ref{real}. Expand the difference in the
+directions for \(D\), rounding the coefficients to nearest integers.
+Adjusting the integer lift by this integer combination leaves a distance
+from the real lift of at most \(m/2\) times the maximum direction norm
+for \(D\). The current height exceeds \(\tau\), so this is absorbed
+in the claimed cost. The images \(w\) are independent and the low
+directions lie in the kernel. Together these give all \(m\) directions
+in \(\ker A_F\), since \(A_H A_D=A_F\). Empty products cause no change.
+
+\paragraph{Passing to lifts.}
+The same rounding with all \(m\) directions and a real solution from
+Lemma~\ref{real} for \(D=F\) gives the upper bound for \(B\).
+For minimum coordinate lifts as columns of \(V\), \(I_N-VA_F\) maps
+onto the real kernel and fixes it pointwise. Its columns are integral.
+Consequently
+\begin{equation}\label{project}
+ \mu_m\le1+\norm F_1 B_{\pulse},\qquad
+ 1\le B_{\pulse}\le B\le B_{\op}\le\ell B_{\pulse}.
+\end{equation}
+The last bound uses \(V\) itself. Measuring kernel vectors or lifts
+in the one-norm costs at most another factor \(N\).
+Thus either precision for the minima
+transfers to all stated lifting conventions. No individual pulse is
+claimed to be expensive. With unit endpoint coefficients the first
+and last pulses cost exactly one.
+
+For \(N\ge m^{5/4}\), \(\log(2N)\ll\log(2N/m)\), so this proves
+Theorem~\ref{mainC} in that range. It also absorbs bounded \(m\).
+For the remaining proof assume \(m<N<m^{5/4}\) with \(m\) sufficiently large.
+
+\section{Short windows and the factors that require lifting}
+
+We use Voutier's height estimate \cite{voutier} at one point. For
+an algebraic number of degree \(r\ge3\) which is nonzero and not a
+root of unity, its primitive minimal polynomial satisfies
+\(\log M(g)\ge\frac14(\log\log r/\log r)^3\).
+The positive values for \(r=1,2\) are bounded away from zero since
+bounded degree and bounded measure imply bounded integer coefficients.
+By Kronecker's theorem the zero-height factors are cyclotomic, since
+the constant coefficient is nonzero. Hence
+\begin{equation}\label{positive}
+ \sum_{\eta(g)>0}e_g\ll_K L^4,
+\end{equation}
+by summing the lower bound \(\log M(g)\gg L^{-3}\) against
+\(\log M(F)\ll_K L\).
+This finishes the lower estimates for all minima. On positive heights
+Lemma~\ref{detect} loses \(O_K(L^5)=O_K(\sqrt m)\), and at height zero
+use \(\mu_j\ge1\).
+
+\subsection{A coefficient bound for products of positive-height factors}\label{coeff}
+
+Let \(H_+\) be the product of full powers at heights \(>\sqrt m/N\).
+For every integral divisor \(J\mid H_+\) we claim
+\begin{equation}\label{part}
+ \deg J\le\deg H_+\ll_K m^{3/4}L,\qquad
+ \log\norm J_1\ll_K\sqrt m .
+\end{equation}
+The first assertion follows by summing heights. For the second take
+one irreducible \(g\) with roots \(\gamma_i\), \(1\le i\le r\), and let
+\(w_i=\max(1,|\gamma_i|)\), \(u_i=\gamma_i/w_i^2\).
+For \(|z|=1\) we have
+\[
+ |g(z)|=M(g)\prod_i|1-u_i\bar z|,\qquad
+ |1-u_i\overline{u_j}|\ge\frac{|\gamma_i-\gamma_j|}{w_iw_j}.
+\]
+The inequality is equality for a pair on opposite sides of the circle.
+For pairs on the same side use
+\(|1-u\bar v|^2-|u-v|^2=(1-|u|^2)(1-|v|^2)\), after reflection if needed.
+Set \(\lambda=r/(r+1)\). For \(|x|\le1\),
+\(|1-\lambda x|\ge\sqrt\lambda |1-x|\).
+The integer discriminant gives
+\(\prod_{i\ne j}|\gamma_i-\gamma_j|\ge c_g^{-2(r-1)}\).
+Separating the diagonal terms and expanding the logarithms gives
+\[
+ \begin{aligned}
+ T_0&=\sum_{k\ge1}\frac{\lambda^k}{k}
+       \left|\sum_i u_i^k\right|^2
+     =-\sum_{i,j}\log|1-\lambda u_i\overline{u_j}|\\
+ &\le r\log(r+1)-\tfrac12r(r-1)\log\lambda+
+                 2(r-1)\log M(g)\ll_K rL .
+ \end{aligned}
+\]
+Using the scaling inequality once more, the logarithm series and
+Cauchy--Schwarz bound \(\log|g(z)|\) above by
+\(\log M(g)-\frac r2\log\lambda+\sqrt{T_0\log(r+1)}\ll_K\sqrt r L\).
+Every coefficient is bounded by the circular maximum. Summing the
+resulting bounds on \(\log\norm g_1\) and using \eqref{positive} yields
+\[
+ \log\norm J_1\ll_K L^3\sqrt{\deg J}
+ \ll_K m^{3/8}L^{7/2}\ll_K\sqrt m .
+\]
+For a constant divisor the assertion follows from primitivity.
+
+\subsection{Cyclotomic factors of high multiplicity}
+
+Let \(H_0\) be the product of the powers \(\Phi_n^e\) for which
+\(e>\sqrt m/L\), where \(\Phi_n\) denotes the \(n\)-th cyclotomic
+polynomial. Every such order satisfies \(n\ll_K L^4\).
+Indeed at a primitive root \(\zeta\) the Taylor remainder on the
+segment from \(\zeta\) to \(z\) on the unit circle gives
+\[
+ |F(z)|\le K(m+1)\binom me |z-\zeta|^e .
+\]
+Thus \(\log|F|\le-e\) within angular distance \(c e/m\) of \(\zeta\)
+for small absolute \(c\) and large \(m\), since \(e\gg\log m\).
+Use disjoint arcs of radius \(\min(ce/m,1/n)\) around the primitive
+roots. The circular mean is \(\log M(F)\ge0\), and the integrand
+elsewhere is at most \(\log(K(m+1))\). Writing \(\phi\) for Euler's
+totient gives
+\[
+             \phi(n)\min(e^2/m,e/n)\ll_K L .
+\]
+Ordering the distinct prime factors and bounding the \(j\)-th below
+by \(j+1\) gives \(\phi(n)/n\ge1/(1+\log_2 n)\).
+First \(\phi(n)\le m\) gives \(\log(2n)\ll L\).
+Then \(\phi(n)e/n\gg\sqrt m/L^2\) exceeds the permitted bound, so
+\(\phi(n)\ll_K L^3\), proving \(n\ll_K L^4\).
+Distinct roots of \(H_0\) are therefore separated by \(\gg_K L^{-8}\)
+in chordal distance, using the difference of two rational angles.
+There are \(O_K(L^8)\) distinct roots and
+\(\deg H_0\ll_K\sqrt m L^8\) by Lemma~\ref{real}.
+
+\section{Building the short-window directions}\label{assemble}
+
+Begin with \(D=F/(H_+H_0)\). For each factor of \(D\) use
+Lemma~\ref{trace} with \(n=N\).
+Here \(N\eta(g)\le\sqrt m\), and the multiplicities are bounded by
+\(\sqrt m/L\) for cyclotomics and by \eqref{positive} for the others.
+Since \(\log N\ll L\), all these directions cost \(\exp(O_K(\sqrt m))\).
+They span \(\ker A_D\) over the reals. We enlarge \(D\) in stages and
+postpone integer size reduction until the end.
+
+\subsection{One orbit of roots of unity at a time}
+
+Write \(F=D H_+ P\), initially with \(P=H_0\). While \(P\ne1\), list
+all its roots \(\zeta_1,\ldots,\zeta_b\) with multiplicity and put
+\[
+              U_i=\prod_{j=1}^b(|\zeta_i-\zeta_j|+2R).
+\]
+There is an orbit \(\mathcal O\) consisting of the distinct primitive
+\(n\)-th roots for some \(\Phi_n\mid P\) with
+\begin{equation}\label{orbit}
+       \frac1{|\mathcal O|}\sum_{\zeta_i\in\mathcal O}\log U_i
+       \le C_K\sqrt m ,
+\end{equation}
+counting each distinct root once here and in all subsequent sums and
+products over \(\mathcal O\). The weights \(U_i\) retain all multiplicities.
+To see this take \(\lambda=1-2R\in(0,1)\).
+For equal roots the factor \(2R\) equals
+\(|1-\lambda\zeta_i\overline{\zeta_j}|\).
+For distinct roots the ratio of the factor to this last modulus is at
+most \(1+O_K(RL^8)\), by separation and the triangle inequality.
+On the other hand
+\[
+ \sum_{i,j}\log|1-\lambda\zeta_i\overline{\zeta_j}|
+ =-\sum_{k\ge1}\frac{\lambda^k}{k}\left|\sum_i\zeta_i^k\right|^2\le0.
+\]
+The whole average \(b^{-1}\sum_i\log U_i\) is at most
+\(O_K(bRL^8)=O_K(L^{16})=O_K(\sqrt m)\).
+It is a weighted average of the orbit means, proving \eqref{orbit}.
+
+Fix \(\zeta\) in the chosen orbit, \(r=\phi(n)\).
+The embedding lattice of \(\Z[\zeta]\) has covolume at most \(r^{r/2}\)
+by Hadamard's inequality on its power basis. The \(U_i\) agree on
+conjugate pairs. Minkowski's theorem on intervals and disks as in
+Lemma~\ref{trace} yields \(0\ne x\in\Z[\zeta]\) with
+\[
+ |\sigma_i x|U_i\le2\sqrt r\bigg(\prod_{\zeta_i\in\mathcal O} U_i\bigg)^{1/r}
+ \le\exp(O_K(\sqrt m)),\qquad \sigma_i\zeta=\zeta_i .
+\]
+The \(r\) integer directions \(w_t^j=\Tr(x\zeta^{t+j})\), \(0\le j<r\),
+are independent in \(\ker A_{\Phi_n}\) at length \(N-\deg D\ge r\).
+The estimate retains the weights, so the \(w^j\) themselves need not
+have small norm.
+
+For each chosen root let \(C_i\) be its positively oriented circle from
+Lemma~\ref{real}. Define, for \(0\le l<N\),
+\[
+ u_l^{(i)}=\frac1{2\pi\mathrm i}\int_{C_i}
+          \frac{z^l H_+(z)P(z)}{F(z)(z-\zeta_i)}\,\dd z .
+\]
+Applying \(A_D\) cancels the polynomial factors under the integral,
+giving \((A_Du^{(i)})_t=\zeta_i^t\) by Cauchy's formula. This remains
+valid with other zeros inside \(C_i\), or if \(D\) already contains
+\(\Phi_n\). On \(C_i\), \(|P|\le U_i\).
+Lemma~\ref{real}, \eqref{part} and \((1+2R)^{2N}\le\e^{4\sqrt m}\)
+therefore give \(\norm{u^{(i)}}_\infty\le U_i\exp(O_K(E))\).
+Taking the real part of
+\(\sum_{\zeta_i\in\mathcal O}(\sigma_i x)\zeta_i^j u^{(i)}\)
+furnishes a real lift of each \(w^j\) of norm at most \(\exp(O_K(E))\).
+
+Choose any integer lifts as well. Their differences from these real
+lifts lie in the preceding span, \(\ker A_D\). Independence of the
+images adds \(r\) independent directions, filling \(\ker A_{D\Phi_n}\)
+by dimension. Update \(D\) to \(D\Phi_n\) and divide \(P\) by \(\Phi_n\).
+Thus every iteration removes one whole orbit, with no multiplication of
+rounding errors.
+
+\subsection{Positive heights and one final size reduction}
+
+After \(P=1\), add the remaining full factor powers \(g^{e_g}\) in
+nondecreasing height. Let \(J=F/D\) at the current step and \(b=\deg J\).
+Now \(b\eta(g)\le\log M(J)\le\log M(F)\).
+At length \(N-\deg D=\ell+b\), Lemma~\ref{trace} and \eqref{positive}
+give \(e_g\deg g\) independent integer directions in \(\ker A_{g^{e_g}}\)
+of norm at most \(\exp(\ell\eta(g)+O_K(\sqrt m))\).
+By \eqref{part} we may use Lemma~\ref{real} with \(H=J\), giving
+real lifts through \(A_D\) of norm at most \(\exp(\ell\eta(g)+O_K(E))\).
+Choose arbitrary integer lifts, add them to the list and update
+\(D\) to \(Dg^{e_g}\). Independence again follows from the images.
+
+Write the resulting integer vectors in order as \(v_i\), and their
+unnormalized Gram--Schmidt residuals as \(v_i^*\). Assign label \(s_i=0\)
+to the initial and cyclotomic directions, then \(s_i=\ell\eta(g)\) in
+the last stage. Each chosen integer lift differs from a controlled real
+lift by a vector in the preceding span. Thus
+\[
+ \norm{v_i^*}_2\le\sqrt N\exp(s_i+O_K(E)).
+\]
+For each \(i\), subtract integer multiples of the original \(v_k\) in
+descending order \(k=i-1,\ldots,1\), rounding its current coefficient
+along \(v_k^*\) to within \(1/2\) of zero. This leaves later orthogonal
+coordinates unchanged. The new integer columns remain independent by
+triangularity, and their lengths are at most
+\[
+ \norm{v_i^*}_2+\tfrac12\sum_{k<i}\norm{v_k^*}_2
+ \le\exp(s_i+O_K(E)).
+\]
+The labels are sorted. Some small positive heights were lowered to zero,
+so \(s_i\le\ell\eta_i\). This proves every upper estimate for the minima.
+The rounding and projection argument of Section~\ref{long} gives the
+remaining bounds in Theorem~\ref{mainC}.
+
+\section{A family with a square-root excess}\label{res}
+
+\begin{proof}[Proof of Theorem~\ref{sharpC}]
+Let \(g(z)=z^4-z^3-z^2-z+1\).
+Dividing by \(z^2\) gives \(w^2-w-3\) for \(w=z+z^{-1}\).
+Of its roots \((1\pm\sqrt{13})/2\), one exceeds two and one lies
+strictly between \(-2\) and \(2\). The latter has a nonreal preimage
+\(\gamma\) on the unit circle, of degree two over the real quadratic
+field it generates through \(\gamma+\bar\gamma\). Hence \(g\) is
+irreducible. Its roots are \(\alpha,\alpha^{-1},\gamma,\bar\gamma\)
+with \(\alpha>3/2\), since \(g(3/2)<0\). In particular
+\((\log\alpha)/4>(\log2)/8\).
+
+We give the construction for \(\ell\ge 2\exp(1+u)m\) and
+\(1\le u\le d/16\), where
+\[
+ d=\lfloor m/16\rfloor,\qquad
+ k=\left\lfloor\tfrac12\sqrt{d/(8+u)}\right\rfloor,\qquad
+ h=\lfloor\ell/k\rfloor,\qquad Y(z)=(1+z+\cdots+z^{h-1})^k.
+\]
+For large \(d\), \(k\ge1\) throughout. We seek a factor whose product
+with \(Y\) is small after rotation by \(\gamma\).
+
+\paragraph{Matching Taylor coefficients.}
+For each of the \(2^d\) polynomials \(U(z)=\sum_{j<d}u_jz^{8j}\),
+\(u_j\in\{0,1\}\), take the first \(k\) Taylor coefficients of
+\(U(\gamma z)\) at one. Multiply coefficient \(i\) by \((k/d)^i\).
+Its modulus is at most \(d(8k)^i/i!\le d\e^{8k}\).
+Bin real and imaginary parts separately in intervals of width \(\e^{-uk}\).
+The logarithm of the number of boxes is at most
+\[
+ 2k\log(2+2d\e^{(8+u)k})\le d/2+O(\sqrt d\log d)<d\log 2 .
+\]
+Two inputs give a nonzero difference \(R_0\), independent of \(\ell\),
+with
+\[
+ R_0(\gamma z)=\sum_{i<k}c_i(z-1)^i+(z-1)^k Q(z),\qquad
+ |c_i|\le2\e^{-uk}(d/k)^i.
+\]
+For \(i\le k\) one has
+\(\norm{(z-1)^iY}_1\le h^k(2/h)^i\) by cancelling \(i\) geometric
+sums. Since \(kh\ge\ell/2\), the Taylor part multiplied by \(Y\)
+has norm at most \(4h^k\e^{-uk}\).
+For a monomial \(z^n\), the Taylor remainder divided by \((z-1)^k\)
+is zero for \(n<k\) and otherwise equals
+\[
+ \sum_{j=0}^{n-k}\binom{n-1-j}{k-1}z^j .
+\]
+This follows by repeated division at one, or by summing the binomial
+coefficients successively. Its one-norm is \(\binom nk\), so the
+normalized remainder after multiplication is at most
+\[
+ h^{-k}\norm{(z-1)^k QY}_1
+ \le d\binom{8d}{k}(2/h)^k
+ \le d\big(16\e d/(kh)\big)^k\le d\e^{-uk}.
+\]
+Thus \(h^{-k}\norm{R_0(\gamma z)Y(z)}_1\le2d\e^{-uk}\).
+
+\paragraph{Exact degree.}
+Divide \(R_0\) by the largest power of \(z\) dividing it and adjust the
+sign to obtain a monic \(P(z^8)\), \(r=\deg P<d\). Put
+\[
+ b=m-4-8r,\qquad D(z)=P(z^8)(1+z^b),\qquad F=gD .
+\]
+The copies of \(g\) with spacing eight have disjoint supports.
+Since \(b>8r+4\), the second copy of \(gP(z^8)\) is disjoint as well.
+This gives a monic ternary polynomial of degree exactly \(m\) with
+unit constant term. The roots of \(P\) have modulus \(<2\) by leading
+term dominance. Hence all roots of \(D\) have modulus \(<2^{1/8}\).
+Each monic irreducible factor of \(D\) has smaller height than \(g\),
+so the latter occupies exactly the last four entries. Removing a
+monomial preserves the rotated product norm, and duplication at most
+doubles it. Thus
+\[
+ \norm D_1\le2d,\qquad
+ h^{-k}\norm{D(\xi z)Y(z)}_1\le4d\e^{-uk}\quad(\xi=\gamma,\bar\gamma).
+\]
+
+\paragraph{Using the norm at all four embeddings.}
+Take an integer vector \(v\in\ker A_F\) with \(w=A_Dv\ne0\), and put
+\(V=\norm v_\infty\). Then \(A_gw=0\) at length \(\ell+4\).
+For each root \(\xi\) set \(L_\xi=g/(z-\xi)\) and
+\(a_\xi=(L_\xi(S)w)_0\).
+These are conjugate algebraic integers. If one were zero, all would
+vanish. The four polynomials \(L_\xi\) form a basis in degrees below
+four by evaluation at the four roots, forcing \(w=0\).
+Thus \(\prod_\xi|a_\xi|\ge1\), and
+\((L_\xi(S)w)_i=\xi^ia_\xi\) for \(0\le i\le\ell\).
+Since \(\norm{L_\xi}_1\le27\), use the last and first entries for
+the two real roots to get
+\[
+ \alpha^\ell|a_\alpha|\le54dV,\qquad |a_{\alpha^{-1}}|\le54dV .
+\]
+For \(\xi=\gamma,\bar\gamma\), the degree \(k(h-1)<\ell\) allows the exact identity
+\[
+ h^k a_\xi=\big(Y(S/\xi)L_\xi(S)D(S)v\big)_0 .
+\]
+Rotating the variable by \(\xi\) preserves the coefficient norm, giving
+\(|a_\xi|\le108d\e^{-uk}V\). Multiplying the four inequalities yields
+\[
+             V\ge\frac{\alpha^{\ell/4}\exp(uk/2)}{108d}.
+\]
+The kernel of \(A_D\) has dimension \(m-4\), so this lower bound applies
+to \(\mu_{m-3}\). By \eqref{project}, \(\mu_m\le(m+2)B_{\pulse}\).
+We obtain
+\[
+ \log\min(\mu_{m-3},B_{\pulse})-\ell\eta_m
+ \ge uk/2-\log(108d(m+2)).
+\]
+At \(\ell=16m\), take \(u=1\), valid since \(2\e^2<16\).
+Now \(k\sim\sqrt m/24\), proving the theorem.
+\end{proof}
+
+At \(\ell=m^2\) the choice \(u=\log(m/(2\e))\) instead gives
+an excess of at least \((1/16-o(1))\sqrt{m\log m}\).
+There remains a logarithmic gap for growing length ratios. The sharp
+fixed-ratio example concerns worst targets and the last four minima.
+It gives no lower bound of this order for every individual target.
+
+\section{An upper bound independent of the degree}\label{output}
+
+For Theorem~\ref{upperC} the factor \(N\) in a norm comparison could
+already be too large. We work directly with one-norms. For bounded
+\(\ell\), the columns of \(A_F\) have only finitely many possible
+values depending on \(K,\ell\). Keeping one copy of each distinct
+column preserves surjectivity. Up to order this leaves only finitely
+many matrices, so one can lift all coordinate targets at bounded cost
+and pad with zeros to obtain an integer right inverse \(V\).
+The integral projection \(I_N-VA_F\) then supplies \(m\) independent
+columns of bounded one-norm, since \(\norm{A_F\mathbf e_i}_1\le K\ell\).
+Henceforth \(\ell\) is sufficiently large in terms of \(K\).
+
+\subsection{Denominators of nearly integral products}
+
+Fix \(1\le j\le m\). Set \(\tau=\eta_j+\ell^{-1/2}\), let \(H\)
+be the product of the full factor powers with \(\eta(g)>\tau\),
+and set \(D=F/H\), \(b=\deg H\). Thus \(\deg D\ge j\). Identify
+vectors with coefficient lists in increasing order of degree. The space
+\[
+ W=\operatorname{im}_{\R} A_D^\top
+   =\{DQ:Q\in\R[z],\ \deg Q<\ell+b\}\subseteq\R^N
+ \quad\text{has dimension }p=\ell+b .
+\]
+For \(s=1-1/(2\ell)\), Jensen's formula for \(z^m F(1/z)\) on
+\(|z|=s\) gives \(\sum_{F(\xi)=0}\log^+(s|\xi|)\le\log(2K\ell)\),
+counting multiplicities. Indeed the reversed polynomial has constant
+term of modulus at least one and circular maximum at most \(2K\ell\).
+Each integral divisor \(G\) of \(F\) has leading coefficient of
+modulus at most \(K\), so
+\begin{equation}\label{localM}
+ \log M(G)\le\log(2K^2\ell)-(\deg G)\log s .
+\end{equation}
+In particular \(b\tau\le\log M(H)\) and \(-\log s\le\tau/2\)
+give \(b\tau\ll_K\log(2\ell)\), \(b\ll_K\sqrt\ell\log(2\ell)\).
+For every integral divisor \(J_H\) of \(H\),
+\begin{equation}\label{smallH}
+ \log\norm{J_H}_1\ll_K\sqrt b\log^3(2\ell)\ll_K\sqrt\ell .
+\end{equation}
+Indeed \(\log M(H)\ll_K\log(2\ell)\) and \(b<\ell\). Voutier's
+bound as in \eqref{positive} limits the number of irreducible factors
+of \(H\), with repetition, to \(O_K(\log^4(2\ell))\).
+The discriminant estimate in Section~\ref{coeff} for a factor of
+degree \(r\) uses only \(\log M(g)\) and \(\log(r+1)\), both now
+\(O_K(\log(2\ell))\). Hence \(\log\norm g_1\ll_K\sqrt r\log(2\ell)\).
+Sum and use Cauchy--Schwarz and the total degree bound \(b\).
+
+\begin{lemma}\label{denom}
+Let \(Y(z)=\sum_{i<\ell}w_i z^i\), \(w\in[-1/2,1/2]^\ell\),
+and let \(P\in\Z[z]\) have degree \(<N\). Suppose that
+\[
+ \norm{FY-P}_\infty\le\epsilon,\qquad
+ 0<\epsilon\le\exp(-\ell\eta_j-C_K\sqrt\ell)
+\]
+for a sufficiently large \(C_K\). Then \(P\in W\). If \(j=m\),
+also \(\norm w_\infty<1/8\).
+\end{lemma}
+\begin{proof}
+Reduce \(P/F=A/J\), with \(J\mid F\) primitive of positive leading
+coefficient and \(A,J\) coprime over \(\Q\). Gauss's lemma gives
+\(A\in\Z[z]\). Take \(J=1\) when \(P=0\). Put \(d=\deg J\),
+\(n=d+\ell-1\), so that \(\deg A\le n\).
+
+\paragraph{A degree bound.}
+Use the coefficient vectors of \(z^i F,z^iP\), \(0\le i<2\ell\),
+as \(4\ell\) columns. For \(0\le i<\ell\) subtract \(z^i FY\)
+from \(z^iP\), using only the available \(F\) columns.
+Each full column minor is an integer with absolute value at most
+\[
+ (4\ell)!\,(K\ell+1)^{3\ell}\epsilon^\ell<1 ,
+\]
+since the original coefficients of \(P\) are bounded by \(K\ell+1\)
+and \(\epsilon\le\e^{-\sqrt\ell}\). Thus the columns are dependent,
+also if there are fewer than \(4\ell\) rows. There is a rational
+relation \(U F+V_0P=0\) with \(\deg U,\deg V_0<2\ell\) and
+\(V_0\ne0\). Hence \(J\mid V_0\) and
+\[
+ d<2\ell,\qquad \log M(J)\ll_K\log(2\ell)
+\]
+by \eqref{localM}. In particular no count of the rows enters the estimate.
+
+\paragraph{An interior estimate.}
+Write \(J=J_L J_H\) with \(J_L\mid D,\ J_H\mid H\), both of positive
+leading coefficient, and denote their degrees by \(d_L,d_H\).
+For the roots \(\xi_i\) of \(J_L\), repeated with multiplicities, set
+\[
+ u_i=\frac{\xi_i}{\max(1,|\xi_i|)^2},\qquad
+ Z(z)=M(J_L)\prod_{i=1}^{d_L}(1-\overline{u_i}z),\qquad V=A-JY .
+\]
+In the open unit disk \(Z\) is zero-free and \(|J_L|\le|Z|\).
+For an inner root this follows from
+\(|z-\xi|\le|1-\bar\xi z|\), and for an outer root one extracts
+\(|\xi|\) and gets equality. Put \(a=\ell^{-1/2}\), \(r=1-4a\).
+We claim that
+\begin{equation}\label{inside}
+ |V(z)|\le\epsilon\exp(O_K(\sqrt\ell))|Z(z)|\qquad(|z|\le r).
+\end{equation}
+For \(|y|=r\), use the first Jensen argument of Lemma~\ref{real}
+with \(F(yz)\) and the present \(a\). Some \(|t|\le a/4\) gives
+\(\log|F(yh(\e^{\mathrm i t}))|\ge-O_K(1/a)\) with
+\(h(z)=z(1+z)/2\). This point lies within \(3a/8\) of \(y\).
+On \(|z-y|=2a\), \(\log^+|F(z)|\le\log(K/(2a))\). The Poisson
+kernel there for the chosen point is bounded above and below by
+positive absolute constants. Subharmonicity of \(\log|F|\) therefore
+bounds the mean of its negative part by \(O_K(1/a)\).
+On this circle \(|P-FY|\le\epsilon/(2a)\) by summing coefficients.
+Take logarithmic means in \(FV=J_LJ_H(P-FY)\), using \eqref{smallH},
+the harmonicity of \(\log|Z|\) and the submean inequality for
+\(\log|V|\). This proves \eqref{inside} at \(y\). Boundary zeros
+give integrable singularities and \(V=0\) is immediate. Apply the
+maximum principle to \(V/Z\) to finish the claim.
+
+\paragraph{A resultant for the lower factors.}
+For \(|z|\ge r\) apply the maximum principle, including at infinity,
+to \(z^{-n}V(z)/\overline{Z(r^2/\bar z)}\). The denominator is a
+polynomial in \(1/z\), never zero there, and has modulus \(|Z(z)|\)
+on the boundary. Thus
+\[
+ |V(z)|\le\epsilon\exp(O_K(\sqrt\ell))(|z|/r)^n|Z(r^2/\bar z)|.
+\]
+At \(z=\xi_i\), the argument of \(Z\) in the applicable bound is
+\(\lambda_i u_i\), with \(\lambda_i=1,r^2/|\xi_i|^2,r^2\) according
+as \(|\xi_i|\le r,\ r<|\xi_i|\le1,\ |\xi_i|>1\).
+For \(r^2\le\lambda\le1,\ |x|\le1\),
+\(|1-\lambda x|\le r^{-1}|1-r^2x|\) by applying
+\(|1-ty|\ge\sqrt t\,|1-y|\) with \(t=r^2/\lambda,\ y=\lambda x\).
+Since \(r^{-n-d_L}=\exp(O(\sqrt\ell))\), we obtain
+\[
+ |A(\xi_i)|=|V(\xi_i)|
+ \le\epsilon\exp(O_K(\sqrt\ell))\max(1,|\xi_i|)^n M(J_L)
+            \prod_k|1-r^2 u_i\overline{u_k}|.
+\]
+Multiplication saves the cost of estimating each last factor separately,
+since even with repetitions
+\[
+ \sum_{i,k}\log|1-r^2u_i\overline{u_k}|
+ =-\sum_{v\ge1}\frac{r^{2v}}v\left|\sum_i u_i^v\right|^2\le0 .
+\]
+If \(d_L>0\) and \(c\) is the leading coefficient of \(J_L\),
+coprimality gives a nonzero integer resultant. Hence
+\[
+ 1\le|\operatorname{Res}(J_L,A)|=c^{\deg A}\prod_i|A(\xi_i)|
+ \le(\epsilon\e^{O_K(\sqrt\ell)})^{d_L}M(J_L)^{n+d_L}c^{\deg A-n}.
+\]
+The final power of \(c\) is at most one. Now
+\(\log M(J_L)/d_L\le\tau,\ d_H\tau\le b\tau\ll_K\log(2\ell)\),
+and \(M(J_L)\le M(J)\). It follows that
+\[
+ -\log\epsilon\le(\ell-1+d_H)\frac{\log M(J_L)}{d_L}
+   +2\log M(J_L)+O_K(\sqrt\ell)
+ \le\ell\eta_j+O_K(\sqrt\ell),
+\]
+contradicting the choice of \(C_K\). We conclude that \(J\mid H\),
+so \(P=D(H/J)A\in W\).
+For \(j=m\) we have \(H=J=Z=1\). Cauchy's coefficient bound in
+\eqref{inside} gives
+\(\norm{Y-A}_\infty\le\epsilon\exp(O_K(\sqrt\ell))r^{1-\ell}<1/8\).
+The coefficients of \(Y\) are centered modulo one and \(A\) is
+integral, proving the last assertion.
+\end{proof}
+
+\subsection{From phases to integer lifts and kernel vectors}
+
+Choose an inclusion-maximal family \(C_1,\ldots,C_q\) of columns of
+\(A_F\) with distinct subset sums. We have \(1\le q<\ell^2\),
+since \(\ell^2\) such columns would give
+\(2^{\ell^2}\le(2K\ell^2+1)^\ell\). By maximality each remaining
+column is a sum \(\sum_i d_i C_i\) with \(d_i\in\{-1,0,1\}\).
+Indeed, when the column is added, a collision of subset sums must
+use it on exactly one side.
+
+Take
+\[
+ \delta=\exp(-\ell\eta_j-C'_K\sqrt\ell),\qquad
+ M=\lceil4\ell^2/\delta\rceil,\qquad h=\ell^3 ,
+\]
+where \(C'_K\) is large enough that \((2p+3)\delta\) meets the
+threshold in Lemma~\ref{denom}, possible since \(p<2\ell\).
+On the torus \(\T^\ell=(\R/\Z)^\ell\) with probability Haar measure
+write
+\[
+ f(x)=\frac1M\sum_{k=0}^{M-1}\e^{2\pi\mathrm i kx},\qquad
+ \Psi_\theta(w)=\prod_{i=1}^q
+       |f(\langle w,C_i\rangle-\theta_i)|^{2h},\qquad \theta\in\R^q.
+\]
+Write \(\norm x_{\T}\) for distance to the nearest integer. The
+geometric sum gives \(|f(x)|\le\min(1,1/(2M\norm x_{\T}))\)
+away from integers. Thus if any phase has distance \(>\delta/\ell^2\),
+then \(\Psi_\theta(w)\le4^{-2h}\). In contrast,
+\begin{equation}\label{mass}
+ \int_{\T^\ell}\Psi_0(w)\,\dd w\ge\exp(-O_K(\ell^2)).
+\end{equation}
+Indeed on the box \(\norm w_\infty\le(100K Mq\ell^4)^{-1}\) around
+zero, \(|f(\langle w,C_i\rangle)|\ge1-2\pi/(100q\ell^3)\)
+by the triangle inequality. The product is bounded below by an
+absolute positive constant. The box has volume at least
+\(\exp(-O_K(\ell^2))\) since \(\eta_j\ll_K1\).
+
+\paragraph{Coordinate targets.}
+First take \(j=m\). If every selected inner product with \(w\)
+has distance at most \(\delta/\ell^2\) to an integer, then all
+columns give distances at most \(\delta\) by the ternary expressions.
+Using a centered representative of \(w\), this says precisely that
+\(FY\) is within coefficient distance \(\delta\) of some integral \(P\),
+since \(FY\) represents \(A_F^\top w\).
+Lemma~\ref{denom} forces \(\norm w_\infty<1/8\).
+Consequently outside this central box \(\Psi_0\le4^{-2h}\).
+Inside it each \(\cos(2\pi w_k)\ge1/\sqrt2\), so \eqref{mass}
+gives
+\[
+ \int_{\T^\ell}\Psi_0(w)\cos(2\pi w_k)\,\dd w>0\qquad(0\le k<\ell).
+\]
+Expanding the product, every frequency has the form
+\(\sum_i a_i C_i\) with \(a_i\in\Z,\ |a_i|\le h(M-1)\).
+Orthogonality therefore gives a representation of
+\(\mathbf e_k\) or \(-\mathbf e_k\), hence a lift of \(\mathbf e_k\)
+of one-norm at most \(qhM\). Taking these lifts as columns gives
+\(B_{\op,1}\le\ell qhM\), as required.
+
+\paragraph{Counting independent short relations.}
+Return to general \(j\). Let \(U\) be the real span of the integer
+kernel vectors of one-norm at most \(\ell^2hM\). Suppose
+\(\dim U<\deg D=N-p\).
+Take a basis matrix for \(W\) with \(p\) columns, and let \(I\)
+index a \(p\)-row minor of maximum absolute value. By Cramer's rule
+every other row is a combination of these rows with coefficients
+of modulus at most one. Thus
+\(\norm y_\infty\le p\norm{y_I}_\infty\) for \(y\in W\).
+As \(\dim U^\perp>p\), choose \(z\in U^\perp\) with \(z_I=0\)
+and \(\norm z_\infty=1\). For \(y\in W\),
+\[
+ 1\le\norm{z-y}_\infty+p\norm{y_I}_\infty
+ \le(p+1)\norm{z-y}_\infty .
+\]
+This proves \(\operatorname{dist}_\infty(z,W)\ge1/(p+1)\)
+without any inclusion assumption on \(U\) and \(W^\perp\).
+
+Let \(z'_i\) be the coordinate of \(z\) corresponding to \(C_i\).
+Set \(t=2(p+1)\delta\) and \(\theta_i=t z'_i\). Then
+\[
+                  \int_{\T^\ell}\Psi_\theta=\int_{\T^\ell}\Psi_0 .
+\]
+Indeed integration keeps precisely the terms with
+\(\sum_i a_i C_i=0\). Each such relation, padded by zeros, has
+one-norm at most \(qh(M-1)\) and belongs to \(U\).
+Thus \(\sum_i a_i z'_i=0\), so the phase shift leaves the term unchanged.
+By \eqref{mass} and \(4^{-2h}<\exp(-C\ell^2)\) for any fixed \(C\)
+and sufficiently large \(\ell\), some \(w\) has all selected phase
+distances at most \(\delta/\ell^2\).
+The ternary expressions for the remaining columns are relations of
+one-norm at most \(q+1\), hence hold also for the corresponding
+coordinates of \(z\). It follows that each entry of
+\(A_F^\top w-tz\) lies within \(\delta\) of an integer.
+
+Center \(w\) again and choose the resulting integer polynomial \(P\).
+In coefficient notation this gives
+\[
+ \norm{FY-P-tz}_\infty\le\delta,\qquad
+ \norm{FY-P}_\infty\le(2p+3)\delta .
+\]
+Lemma~\ref{denom} puts \(P\) in \(W\), which already contains \(FY\).
+This contradicts \(\operatorname{dist}_\infty(tz,W)\ge2\delta\).
+Thus \(\dim U\ge\deg D\ge j\). Since
+\(\log(\ell^2 hM)\le\ell\eta_j+O_K(\sqrt\ell)\), the proof of
+Theorem~\ref{upperC} is complete.
+
+\section{A quartic Salem number and short outputs}\label{salem}
+
+We prove Theorem~\ref{salemC}. The digits in \eqref{spectrum} are
+freely chosen, with finite support on the nonnegative powers.
+Feng's density theorem \cite[Theorem~1.2]{feng} applies to this
+spectrum. Our construction needs exact representations of specified
+ring elements. For quadratic units, Mas\'akov\'a, Pastir\v{c}\'akov\'a
+and Pelantov\'a \cite[Proposition~16]{mpp} give an open interval
+description for suitable alphabets. For hyperbolic algebraic units
+Batsis and Kempton \cite[Condition~4.1 and Corollary~4.1]{bk} obtain
+a global description from a finite local equality. For our particular
+Salem root, V\'avra \cite[\S 4(1)]{vavra} reports a result of
+\v{S}\'ima and Savick\'y on eventually periodic expansions with
+five digits. The difficulty for finite ternary sums here is that
+division by \(\alpha\) acts by a rotation in a complex embedding.
+
+\subsection{Reducing to a bounded region}
+
+Use the roots \(\alpha,\beta,\gamma,\bar\gamma\) from Section~\ref{res}
+with \(\operatorname{Im}\gamma>0\), and let \(\tau(\alpha)=\gamma\).
+Explicitly, for \(w_\pm=(1\pm\sqrt{13})/2\),
+\[
+ \alpha,\beta=\frac{w_+\pm\sqrt{w_+^2-4}}{2},\qquad
+ \gamma=\frac{w_-}2+\mathrm i\sqrt{1-w_-^2/4}.
+\]
+Thus \(17/10<\alpha<2,\ 1/2<\beta<3/5\),
+\(-2/3<\operatorname{Re}\gamma<0\) and
+\(\operatorname{Im}\gamma>\sqrt5/3\).
+Since \(\beta=1+\alpha+\alpha^2-\alpha^3\), division by \(\alpha\)
+preserves \(\Z[\alpha]\), and \(\sigma\) is an involution on this ring.
+
+Write \(B_0=(1-\beta)^{-1}>2\).
+A finite ternary sum has conjugate of modulus at most
+\(\sum_{i=0}^n\beta^i<B_0\). Both endpoints matter since
+\(g(1)=-1\) makes \(1-\beta\) a unit.
+Conversely, take \(x\in\Z[\alpha]\) with \(|\sigma x|<B_0\).
+While \(2<|\sigma x|<B_0\), remove the digit
+\(d=\operatorname{sgn}(\sigma x)\) by replacing \(x\) by
+\(x'=(x-d)/\alpha\). Then
+\[
+ B_0-|\sigma x'|=\alpha(B_0-|\sigma x|).
+\]
+The positive gap grows geometrically, so \(|\sigma x|\le2\)
+after finitely many steps.
+
+Now take a block \(P(z)=\sum_{j=0}^4 d_jz^j\) of five ternary digits
+and put \(x'=\alpha^{-5}(x-P(\alpha))\). We have
+\begin{align*}
+ |x'|&\le\alpha^{-5}|x|+(1-\alpha^{-5})/(\alpha-1),\\
+ |\sigma x'|&=\beta^{-5}|\sigma x-P(\beta)|,\qquad
+ |\tau x'|=|\tau x-P(\gamma)|.
+\end{align*}
+The first bound has fixed point \(1/(\alpha-1)<2\). Any choices of
+blocks eventually bring \(x\) into \([-2,2]\) and keep it there.
+We must choose the same block to control the other two coordinates.
+
+Let \(v_k=\exp(\mathrm i k\pi/4)\), \(0\le k\le8\).
+For the closed sector from \(v_k\) to \(v_{k+1}\), \(0\le k<8\),
+retain the blocks satisfying
+\begin{equation}\label{gain}
+ 6\operatorname{Re}(\bar v P(\gamma))-|P(\gamma)|^2\ge1/100
+ \qquad(v=v_k,v_{k+1}).
+\end{equation}
+For each sector the retained blocks satisfy the finite covering test
+\begin{equation}\label{cover}
+ [-2,2]\subseteq\bigcup_P
+ [P(\beta)-2\beta^5,P(\beta)+2\beta^5].
+\end{equation}
+We give reproducible details below. Any unit direction in the sector
+is a nonnegative linear combination of the two endpoints with coefficient
+sum at least one. The lower bound on the inner product in \eqref{gain}
+is positive, so \eqref{gain} holds throughout the sector.
+
+While \(|x|>2\) choose a block covering \(\sigma x\) in any sector,
+keeping \(|\sigma x'|\le2\). Once \(|x|\le2\), continue only while
+\(|\tau x|>3\), using a sector containing \(v=\tau x/|\tau x|\).
+Choose a block in this sector covering \(\sigma x\). Then
+\[
+ |\tau x|^2-|\tau x'|^2
+ =2|\tau x|\operatorname{Re}(\bar v P(\gamma))-|P(\gamma)|^2
+ \ge1/100 .
+\]
+This proves finite termination in the region
+\begin{equation}\label{terminal}
+             |x|\le2,\qquad|\sigma x|\le2,\qquad|\tau x|\le3 .
+\end{equation}
+
+\subsection{Two finite checks}
+
+The accompanying \texttt{salem.py} uses only the Python standard
+library. In its directory run \texttt{python -I -S -B salem.py}
+with Python 3.10 or later. We describe both computations so that
+the tests can also be implemented independently.
+
+\paragraph{Sector coverage.}
+Use the radical expressions above and coordinates \(0,\pm1,\pm\sqrt2/2\)
+for the rays. Enclose real quantities in intervals on the grid
+\(10^{-12}\Z\), rounding each operation outwards. For products take
+the minimum and maximum of all four endpoint products. For square
+roots of nonnegative endpoints use integer square roots after scaling,
+rounding the upper result up if necessary.
+For each of the \(3^5\) blocks check \eqref{gain} at both endpoints
+using the lower bound on the left side. If \(P(\beta)\in[l,u]\)
+and \(\beta^5\in[a,b]\), use only the inner interval
+\([u-2a,l+2a]\) in \eqref{cover}. Starting at \(-2\), move to the
+largest right endpoint of an interval containing the current point.
+Require strict progress until reaching or passing \(2\).
+The counts, including blocks with leading zeros, are
+\[
+ \begin{array}{c|rrrrrrrr}
+ k&0&1&2&3&4&5&6&7\\ \hline
+ \text{retained blocks}&74&61&65&77&74&61&65&77\\
+ \text{intervals used}&20&20&20&20&20&20&20&20 .
+ \end{array}
+\]
+As a check on the alphabet, restricting the digits to \(0,1\) leaves
+the left endpoint uncovered in every sector.
+
+\paragraph{Terminal states.}
+Write \(x=A(\alpha)\) uniquely with \(A(z)=\sum_{i=0}^3a_i z^i\)
+and \(a_i\in\Z\). At any root \(s\) of \(g\),
+\[
+ \frac{g(z)}{z-s}=z^3+(s-1)z^2+(s^2-s-1)z-s^{-1},\qquad
+ |g'(s)|=\sqrt{13}\,|s^2-1| .
+\]
+Each quotient coefficient has modulus at most \(9/4\), using the
+real root bounds and \(|s^2-s-1|=|s-\bar s-1|\le\sqrt5\)
+on the unit circle. The derivative moduli at
+\(\alpha,\beta,\gamma,\bar\gamma\) exceed \(6,2,5,5\), respectively.
+By Lagrange interpolation and \eqref{terminal},
+\[
+ |a_i|\le \frac94\left(\frac26+\frac22+\frac65\right)
+          =\frac{57}{10}<6 .
+\]
+Enumerate \([-5,5]^4\cap\Z^4\). Reject a vector only if a real
+coordinate interval has distance greater than \(2\) from zero or the
+complex rectangle has squared distance greater than \(9\) from zero.
+This keeps an outer approximation. The upper bounds on the same
+boxes confirm that all \(45\) survivors satisfy \eqref{terminal}.
+
+From the zero vector iterate \(x\mapsto\alpha x+d\) for
+\(d\in\{-1,0,1\}\). Since \(g(\alpha)=0\), the integer update is
+\[
+ (a_0,a_1,a_2,a_3)\longmapsto
+ (d-a_3,a_0+a_3,a_1+a_3,a_2+a_3).
+\]
+At lengths \(0,\ldots,8\) the numbers of missing terminal vectors are
+\(44,42,38,32,24,18,10,2,0\).
+Length seven misses exactly \(\pm(0,-2,-1,1)\). The \(2901\)
+distinct vectors at length eight contain every terminal vector.
+Leading zeros include all shorter representations. Reversing each
+reduction, \(x=d+\alpha x'\) or \(x=P(\alpha)+\alpha^5x'\),
+concatenates blocks on disjoint powers. This proves \eqref{spectrum}.
+
+\subsection{An isolated coefficient in a ternary multiple}
+
+Fix \(\ell\ge1\). We seek two finite expansions separated from the
+constant coefficient by at least \(\ell\) places in opposite directions.
+Set
+\[
+ \rho=\alpha+\beta-2=(\sqrt{13}-3)/2,\qquad 0<\rho<1,\quad
+ \sigma\rho=\rho .
+\]
+Choose \(k\ge1\) with \(\rho^k\le\beta^\ell\). Let \(a,b\) be nearest
+integers to \(-\beta/((\alpha-\beta)\rho^k)\) and
+\(1/((\alpha-\beta)\rho^k)\), respectively.
+For \(u=\rho^k(a+b\alpha)\in\Z[\alpha]\) the rounding errors give
+\[
+ |1-u|\le(1+\alpha)\rho^k/2<2\beta^\ell,\qquad
+ |\sigma u|\le(1+\beta)\rho^k/2<2\beta^\ell .
+\]
+Both \(\alpha^{-\ell}u\) and \(\alpha^{-\ell}(1-\sigma u)\)
+therefore have \(\sigma\)-coordinate of modulus \(<2\). By
+\eqref{spectrum} they are \(P(\alpha),Q(\alpha)\) for ternary
+polynomials \(P,Q\). Applying \(\sigma\) to the second equality gives
+\[
+ 1=\alpha^\ell P(\alpha)+\beta^\ell Q(\beta).
+\]
+Hence \(1-z^\ell P(z)-z^{-\ell}Q(1/z)\) vanishes at \(\alpha\).
+Shift its least exponent to zero and choose the sign making the
+resulting polynomial \(F\) monic. It has ternary coefficients,
+\(|F_0|=1\), and is divisible by \(g\). Thus
+\(\eta_m\ge\eta(g)=(\log\alpha)/4\) for \(m=\deg F\).
+
+Let the original constant term now occur at index \(a_*\) with sign
+\(\varepsilon=F_{a_*}\). All other nonzero coefficients are at
+distance at least \(\ell\) from it. Let \(V\) have columns
+\(\varepsilon\mathbf e_{a_*+i}\), \(0\le i<\ell\). Extending the
+coefficient list by zero outside \([0,m]\), we have
+\[
+ (A_F V)_{t,i}=\varepsilon F_{a_*+i-t}=\mathbf1_{t=i}
+ \qquad(0\le t,i<\ell).
+\]
+The columns have disjoint support, so \(\norm{Vh}_\infty=\norm h_\infty\)
+and \(\norm{Vh}_1=\norm h_1\). Nonzero integral targets cost at least
+one, giving all asserted lifting bounds.
+
+For each index \(j\) outside the \(\ell\) selected coordinates, take
+\(\mathbf e_j-VA_F\mathbf e_j\). The two terms have disjoint support
+and the second has at most \(\ell\) nonzero entries, all \(\pm1\).
+These \(m\) kernel vectors restrict to the identity on the unselected
+coordinates. They form a lattice basis since a kernel vector supported
+on the selected coordinates belongs to \(\operatorname{im}V\) and
+must vanish. Each basis vector has sup norm one and one-norm at most
+\(1+\ell\). This proves Theorem~\ref{salemC} for every output length.
+Only the two finite checks above depend on computation.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{dm} N. Dubbini and M. Monge,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/82110}{An equivalent of Kronecker's theorem for powers of an algebraic number and structure of linear recurrences of fixed length},
+\emph{Acta Arith.} 153 (2012), 15--33, p.~22 and Lemma~2, pp.~30--31.
+\bibitem{fw} A. Fannjiang and L. Wo{\l}owski,
+\href{https://doi.org/10.1023/A:1025787124437}{Noise induced dissipation in Lebesgue-measure preserving maps on \emph{d}-dimensional torus},
+\emph{J. Stat. Phys.} 113 (2003), 335--378, Theorems 2--4 and \S 3.2.
+\bibitem{fi} Y. Feng and G. Iyer, Dissipation enhancement by mixing,
+\href{https://arxiv.org/pdf/1806.03699v4}{arXiv:1806.03699v4},
+Lemma~4.4 and equation~(4.16).
+\bibitem{ns} I. Nahshon and A. Shpilka,
+\href{https://doi.org/10.1017/fms.2026.10202}{A new bound on cofactors of sparse polynomials},
+\emph{Forum Math. Sigma} 14 (2026), e52, Corollaries 1.6--1.7.
+\bibitem{be} P. Borwein and T. Erd\'elyi,
+\href{https://people.tamu.edu/~terdelyi/papers-online/subarc+.pdf}{Littlewood-type problems on subarcs of the unit circle},
+\emph{Indiana Univ. Math. J.} 46 (1997), 1323--1346, Theorem~3.1.
+\bibitem{bek} P. Borwein, T. Erd\'elyi and G. K\'os,
+\href{https://www.cecm.sfu.ca/~pborwein/PAPERS/P122.pdf}{Littlewood-type problems on [0,1]},
+\emph{Proc. London Math. Soc.} 79 (1999), 22--46, proof of Theorem~5.1.
+\bibitem{moh} C. K. Mohapatra, Random access to dense quotients in lacunary
+exact division, preprint (2026),
+\href{https://arxiv.org/pdf/2612.39345v1}{arXiv:2612.39345v1}, Lemma~5.10, p.~14.
+\bibitem{voutier} P. Voutier,
+\href{https://bibliotekanauki.pl/articles/1391223.pdf}{An effective lower bound for the height of algebraic numbers},
+\emph{Acta Arith.} 74 (1996), 81--95, theorem on p.~83.
+\bibitem{feng} D.-J. Feng, On the topology of polynomials with bounded
+integer coefficients, \href{https://arxiv.org/pdf/1109.1407v3}{arXiv:1109.1407v3},
+Theorem~1.2.
+\bibitem{mpp} Z. Mas\'akov\'a, K. Pastir\v{c}\'akov\'a and E. Pelantov\'a,
+Description of spectra of quadratic Pisot units,
+\href{https://arxiv.org/pdf/1402.1582v1}{arXiv:1402.1582v1}, Proposition~16.
+\bibitem{bk} A. Batsis and T. Kempton, Measures on the spectra of algebraic integers,
+\href{https://arxiv.org/pdf/2102.07581v1}{arXiv:2102.07581v1},
+Condition~4.1 and Corollary~4.1.
+\bibitem{vavra} T. V\'avra, Periodic representations in Salem bases,
+\href{https://arxiv.org/pdf/1812.08228v1}{arXiv:1812.08228v1}, \S 4(1), (3).
+\end{thebibliography}
+\end{document}

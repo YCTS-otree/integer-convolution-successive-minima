@@ -1,0 +1,5 @@
+blocks by sector [74, 61, 65, 77, 74, 61, 65, 77]
+chain lengths [20, 20, 20, 20, 20, 20, 20, 20]
+terminal candidates 45 distinct states at length 8 2901
+missing at lengths 0..8 [44, 42, 38, 32, 24, 18, 10, 2, 0]
+PASS: full closed interval in each of 8 sectors and all terminal states
